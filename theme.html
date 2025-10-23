@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maxed Dark Hypnosis Theme</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Orbitron', monospace;
+            background-color: #000000;
+            color: #ffffff;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="1" fill="white" opacity="0.8"/></svg>'), auto;
+            position: relative;
+        }
+
+        .video-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .fallback {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            color: #fff;
+            display: none;
+            z-index: -1;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 1.2em;
+        }
+
+        .audio-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 4;
+            background: rgba(26, 26, 26, 0.8);
+            border: 2px solid #ffffff20;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+
+        .audio-toggle:hover {
+            border-color: #ffffff;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .audio-toggle.muted::before { content: '🔇'; font-size: 1.5em; }
+        .audio-toggle.unmuted::before { content: '🔊'; font-size: 1.5em; }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.7) 0%, rgba(26, 26, 26, 0.8) 50%, rgba(0, 0, 0, 0.9) 100%),
+            url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.1 0"/></filter></defs><rect width="100" height="100" filter="url(%23noise)" opacity="0.1"/></svg>');
+            z-index: 0;
+            animation: noiseShift 20s linear infinite;
+        }
+
+        @keyframes noiseShift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(2px, 2px); } }
+
+        .content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            padding: 20px;
+            animation: fadeInPulse 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes fadeInPulse { 0% { opacity: 0.8; transform: scale(0.98); } 100% { opacity: 1; transform: scale(1); } }
+
+        h1 {
+            font-size: 3em;
+            font-weight: 900;
+            margin: 0 0 15px;
+            text-shadow: 0 0 10px #ffffff, 0 0 20px #ffffff, 0 0 30px #b0b0b0, 0 0 40px #ffffff;
+            background: linear-gradient(45deg, #ffffff, #b0b0b0, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glitch 2s infinite;
+        }
+
+        @keyframes glitch { 0%, 100% { transform: translate(0); } 10% { transform: translate(-2px, 2px); } 20% { transform: translate(2px, -2px); } 30% { transform: translate(-1px, 1px); } }
+
+        p {
+            font-size: 1.3em;
+            color: #b0b0b0;
+            margin: 0 0 25px;
+            max-width: 80%;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+            animation: wave 4s ease-in-out infinite;
+        }
+
+        @keyframes wave { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
+
+        .search-container {
+            background: rgba(26, 26, 26, 0.9);
+            border: 2px solid #ffffff20;
+            border-radius: 30px;
+            padding: 15px 25px;
+            width: 70%;
+            max-width: 500px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1), inset 0 0 10px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .search-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, rgba(255, 255, 255, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .search-container:hover::before { opacity: 1; animation: rotate 2s linear infinite; }
+
+        @keyframes rotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .search-container:hover {
+            border-color: #ffffff;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.3), inset 0 0 10px rgba(0, 0, 0, 0.5);
+            transform: scale(1.02);
+        }
+
+        input[type="text"] {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 1.2em;
+            width: 100%;
+            outline: none;
+            padding: 5px;
+            font-family: 'Orbitron', monospace;
+        }
+
+        input[type="text"]::placeholder { color: #b0b0b0; font-style: italic; }
+
+        .accent {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #ffffff, #b0b0b0, #ffffff, #000000);
+            animation: spin 8s linear infinite;
+            opacity: 0.4;
+            filter: blur(1px);
+        }
+
+        .accent:nth-of-type(1) { top: 10%; left: 10%; animation-duration: 10s; animation-direction: reverse; }
+        .accent:nth-of-type(2) { top: 20%; right: 15%; animation-duration: 12s; }
+        .accent:nth-of-type(3) { bottom: 20%; left: 20%; animation-duration: 9s; animation-direction: reverse; }
+        .accent:nth-of-type(4) { bottom: 10%; right: 10%; animation-duration: 11s; }
+
+        @keyframes spin { from { transform: rotate(0deg) scale(1); } to { transform: rotate(360deg) scale(1.1); } }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffffff;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 15s infinite linear;
+            box-shadow: 0 0 5px #ffffff;
+        }
+
+        .particle:nth-of-type(odd) { animation-duration: 20s; opacity: 0.4; }
+        .particle:nth-of-type(even) { background: #b0b0b0; }
+
+        @keyframes float { 0% { transform: translateY(100vh) rotate(0deg); opacity: 0; } 10% { opacity: 0.6; } 90% { opacity: 0.6; } 100% { transform: translateY(-100px) rotate(360deg); opacity: 0; } }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2em; }
+            p { font-size: 1.1em; }
+            .search-container { width: 85%; padding: 12px 20px; }
+            .accent { width: 40px; height: 40px; }
+            .audio-toggle { top: 10px; right: 10px; width: 40px; height: 40px; }
+        }
+    </style>
+</head>
+<body>
+    <video class="video-bg" autoplay loop playsinline muted>
+        <source src="wallpaper.mp4" type="video/mp4">
+    </video>
+
+    <div class="fallback" id="fallback">
+        Video failed to load—check MP4 path or file. (Theme still works on black bg!)
+    </div>
+
+    <button class="audio-toggle muted" id="audioToggle" title="Toggle Audio"></button>
+
+    <div class="accent"></div>
+    <div class="accent"></div>
+    <div class="accent"></div>
+    <div class="accent"></div>
+
+    <div class="content">
+        <h1>Dark Hypnosis Realm</h1>
+        <p>Descend into the abyss. Where shadows whisper and eyes ensnare your soul. Your chaotic portal awaits.</p>
+        <div class="search-container">
+            <input type="text" placeholder="Enter the void... (Search or summon chaos)" onfocus="this.placeholder=''">
+        </div>
+    </div>
+
+    <script>
+        try {
+            const video = document.querySelector('.video-bg');
+            const fallback = document.getElementById('fallback');
+            const audioToggle = document.getElementById('audioToggle');
+            let isMuted = true;
+
+            video.addEventListener('loadeddata', () => { fallback.style.display = 'none'; });
+            video.addEventListener('error', () => { fallback.style.display = 'flex'; });
+
+            audioToggle.addEventListener('click', () => {
+                isMuted = !isMuted;
+                video.muted = isMuted;
+                audioToggle.classList.toggle('muted', isMuted);
+                audioToggle.classList.toggle('unmuted', !isMuted);
+                if (video.paused && fallback.style.display === 'none') video.play().catch(() => {});
+            });
+
+            const enableAudio = () => {
+                if (video.paused && fallback.style.display === 'none') {
+                    video.play().catch(() => {});
+                }
+                document.removeEventListener('click', enableAudio);
+            };
+            document.addEventListener('click', enableAudio, { once: true });
+
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                document.body.appendChild(particle);
+            }
+
+            let trail = [];
+            document.addEventListener('mousemove', (e) => {
+                trail.push({ x: e.clientX, y: e.clientY });
+                if (trail.length > 10) trail.shift();
+                trail.forEach((pos, i) => {
+                    setTimeout(() => {
+                        const dot = document.createElement('div');
+                        dot.style.cssText = 'position:fixed;left:' + pos.x + 'px;top:' + pos.y + 'px;width:3px;height:3px;background:rgba(255,255,255,0.7);border-radius:50%;pointer-events:none;z-index:10;';
+                        document.body.appendChild(dot);
+                        setTimeout(() => dot.remove(), 300);
+                    }, i * 50);
+                });
+            });
+
+            document.addEventListener('click', (e) => {
+                const ripple = document.createElement('div');
+                ripple.style.cssText = 'position:fixed;left:' + e.clientX + 'px;top:' + e.clientY + 'px;width:0;height:0;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,0.6) 0%,transparent 70%);transform:translate(-50%,-50%);pointer-events:none;z-index:10;';
+                document.body.appendChild(ripple);
+                setTimeout(() => {
+                    ripple.style.width = '200px';
+                    ripple.style.height = '200px';
+                    ripple.style.transition = 'width 0.6s, height 0.6s';
+                }, 10);
+                setTimeout(() => ripple.remove(), 600);
+            });
+
+            const searchInput = document.querySelector('input');
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && searchInput.value) {
+                    const query = encodeURIComponent(searchInput.value);
+                    window.open(`https://duckduckgo.com/?q=${query}`, '_self');
+                }
+            });
+        } catch (err) {}
+    </script>
+</body>
+</html>
