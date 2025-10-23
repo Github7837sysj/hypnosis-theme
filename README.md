@@ -1,3 +1,13 @@
+Disclaimer
+This repository and its contents are provided for educational, personal, and non-commercial use only. It is a fan-made project and does not claim ownership, endorsement, or affiliation with any third-party assets (e.g., Wuthering Waves or Sickick's music). All external content is used under fair use principles for transformative purposes, such as creating a custom browser theme.
+No Redistribution Without Credits: If you fork, modify, or share this project, retain the full Credits & Copyright section above.
+User Responsibility: You are solely responsible for ensuring compliance with applicable copyrights, trademarks, and terms of service. If any content violates rights, remove it immediately.
+No Liability: The creator(s) disclaim all liability for misuse, legal issues, or takedowns. Use at your own risk—GitHub may remove content per their policies.
+Support Originals: Always credit and support the original creators through official channels.
+For concerns, contact via GitHub issues or the original asset owners.
+
+
+
 # Dark Hypnosis Realm - Custom New Tab Theme for Kiwi Browser
 
 ![Dark Hypnosis Wallpaper Preview](https://github7837sysj.github.io/hypnosis-theme/wallpaper.mp4) <!-- Replace with your actual thumbnail or screenshot URL -->
@@ -85,6 +95,11 @@ Local `file://` paths can glitch in extensions; host on GitHub Pages for a stabl
 - **Kiwi Outdated**: Download latest APK from [GitHub](https://github.com/kiwibrowser/src.next/releases) > Install (overwrites old version).
 - **Migrate from Kiwi**: Switch to **Quetta Browser** (Play Store) for updates—same setup, better performance.
 
+## Credits & Copyright
+This is a fan-made, non-commercial project for personal use only. Not affiliated with the original creators. All assets are used under fair use for transformative, aesthetic purposes (e.g., browser theme). If you redistribute, include these credits intact.
+Video Footage: Sourced from Wuthering Waves (© 2024 Kuro Games. All rights reserved. Character: Camellya. Official site: wutheringwaves.kurogames.com). Developed and published by Kuro Games.
+Music: "Mind Games" by Sickick (© 2017 SICK UNIVERSE CORP. Released: November 17, 2017. Producer/Composer: Sickick. Original audio: YouTube). This uses a slowed remix version for thematic enhancement—stream original on SoundCloud.
+Respect the Creators: Support by playing Wuthering Waves and streaming Sickick's music. If this violates terms, remove assets and use originals.
 ## Contributing
 Fork > Edit > PR! Ideas: Audio-reactive particles, dark mode toggle, or more anime themes.
 
